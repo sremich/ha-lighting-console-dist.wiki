@@ -12,7 +12,8 @@ Requires Home Assistant **2026.8.0** or newer.
 5. Go to **Settings → Devices & services → Add integration** and add
    **Lighting Console**.
 6. **Restart Home Assistant once more.** See below — this one matters.
-7. Add the **Lighting Console** card to a dashboard.
+7. Add the **Lighting Console** card to a dashboard — see
+   **[Adding the card](Adding-the-Card)**.
 
 The card is bundled inside the integration and served by it. There is no second
 HACS repository to install and no Lovelace resource to register by hand. The two
@@ -57,3 +58,13 @@ Update through HACS as normal, then restart Home Assistant. The card is
 republished automatically under a name derived from its contents, so a browser
 holding an old copy always fetches the new one — no cache clearing, no hard
 reload.
+
+## Then what
+
+Installing the integration does not put anything on a dashboard — Home
+Assistant never edits dashboards for you. Two pages carry on from here:
+
+- **[Adding the card](Adding-the-Card)** — the five clicks, and why the
+  console deserves a dashboard of its own.
+- **[Using the console](Using-the-Console)** — building the rig, making a
+  show, recording cues, running it, and effect cues.

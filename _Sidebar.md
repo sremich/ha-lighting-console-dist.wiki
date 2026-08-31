@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [Adding the card](Adding-the-Card)
+- [Using the console](Using-the-Console)
 - [Troubleshooting](Troubleshooting)
 - [Release History](Release-History)
 

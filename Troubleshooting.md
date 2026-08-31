@@ -1,5 +1,31 @@
 # Troubleshooting
 
+## I installed it and nothing appeared on my dashboard
+
+That is expected. Adding the integration does not add the card — Home
+Assistant never edits your dashboards for you. Add it yourself, once:
+**[Adding the card](Adding-the-Card)**.
+
+## "Lighting Console" is not in the Add card list
+
+The integration has not been added yet, or has not finished starting.
+
+1. Check **Settings → Devices & services** for a **Lighting Console** entry.
+   If there is none, **Add integration → Lighting Console**.
+2. In the picker, make sure you are on the **By card** tab. The console is not
+   an entity card, so it never appears under **By entity**.
+3. If it is still missing after a restart, see the two sections below — the
+   card bundle is not being served.
+
+## The card says "Custom element doesn't exist: lighting-console-card"
+
+On a brand-new install this means Home Assistant needs **one more restart**,
+and the console will have raised a notification saying so. See
+**[Installation](Installation#why-the-second-restart)** for why it happens
+exactly once.
+
+If a restart does not clear it, the next section applies.
+
 ## The card shows "Configuration error"
 
 Almost always the startup race described in
