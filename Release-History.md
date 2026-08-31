@@ -1,0 +1,58 @@
+# Release History
+
+Full detail lives in each release's notes. This page is the short version.
+
+Releases are published at
+[ha-lighting-console-dist/releases](https://github.com/sremich/ha-lighting-console-dist/releases).
+
+Every 0.x version is pre-1.0: it works, but the interface and the storage
+format may still change between releases.
+
+## 0.3.1 — 2026-08-31
+
+First release published to this distribution repository. No functional change
+from 0.3.0; an editorial pass over source comments and documentation.
+
+## 0.3.0 — 2026-08-31
+
+**The card no longer shows "Configuration error" after a restart.**
+
+The card is now also published into `config/www` and served from `/local`,
+which Home Assistant registers very early in startup — so a dashboard opened
+seconds after a restart finds it. The copy is named after its own contents, so
+a browser holding an old build always fetches the new one, and stale copies are
+pruned. If `config/www` cannot be written, the console falls back to serving
+the card itself.
+
+On a first install, one more restart is needed before `/local` is available;
+the console detects this and asks for it with a notification, which clears
+itself afterwards. See **[Installation](Installation#why-the-second-restart)**.
+
+## 0.2.0 — 2026-08-28
+
+The console records and fires cues.
+
+- **Shows** — one production, one cue list, created with a name and a button
+- **Record a cue from the live rig**, capturing the whole rig including the
+  members that are off
+- **The cue list** — GO, Back, Goto, per-cue fades, reordering, inline
+  renaming, insert-between, delete
+- **Re-record**, replacing a cue's look while keeping its number, name, fade
+  and notes
+- **Effect cues** — chase, flash and strobe, with per-cue selection of which
+  lights each effect drives
+- **Import from the Hue bridge** — a Hue room or zone holding scenes becomes a
+  show
+- **Release**, stopping every effect and taking the rig to black
+- **An "Effect performance" setting** — how many effect commands may be in
+  flight at once, 1 to 5, default 2. See
+  **[Troubleshooting](Troubleshooting#effects-are-sluggish-or-take-a-long-time-to-stop)**
+- **Fixed: an effect could not be stopped.** Effect frames were sent without
+  limit, so a long strobe could take far longer to stop than it took to run.
+  Frames now go through a bounded queue, and stopping is bounded by a single
+  round trip rather than by how long the effect ran.
+
+## 0.1.0 — 2026-08-25
+
+The installable shell: the integration loads, the card renders, and the release
+pipeline works end to end.
