@@ -19,27 +19,25 @@ The integration has not been added yet, or has not finished starting.
 
 ## The card says "Custom element doesn't exist: lighting-console-card"
 
-On a brand-new install this means Home Assistant needs **one more restart**,
-and the console will have raised a notification saying so. See
-**[Installation](Installation#why-the-second-restart)** for why it happens
-exactly once.
-
-If a restart does not clear it, the next section applies.
+This should not happen on a new install as of 0.3.2. If it does, reload the
+page. If reloading fixes it but it comes back, report it with the Home
+Assistant version and roughly how long after a restart the page was opened —
+it is a bug.
 
 ## The card shows "Configuration error"
 
-Almost always the startup race described in
-**[Installation](Installation#why-the-second-restart)**.
+This should not happen on install, update or restart as of 0.3.2, with one
+exception: updating from 0.2.0 or earlier still has the window on that single
+upgrade boot, because the saved resource is still pointing at the old late
+route. Reload once and it is gone for good.
 
-- **Reload the page.** That fixes it immediately, every time.
+- **Reload the page.** That clears it immediately.
 - **On the Android companion app**, returning to the app is not a reload —
   force-quit it and reopen, or pull to refresh.
-- **If it keeps coming back**, you have probably not done the second restart.
-  Restart Home Assistant once and it should stop for good.
 
-This was substantially fixed in **0.3.0**. On versions before that, the card had
-only a few seconds after every restart in which it could fail to load, and there
-was no way to close that window.
+If reloading fixes it but it keeps happening outside that one upgrade boot,
+report it with the Home Assistant version and roughly how long after a
+restart the page was opened — it is a bug.
 
 ## The card says the versions do not match
 

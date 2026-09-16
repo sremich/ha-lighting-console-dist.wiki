@@ -8,6 +8,16 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.3.2 — 2026-09-16
+
+**No more restart needed on a first install. No more duplicate Lovelace resources.**
+
+The boot after an update and the boot after a first install both had card-serving
+windows in 0.3.1. Now the previous build is kept for one generation, and on a
+first install the integration registers `/local` itself so the resource points at
+it from the moment Home Assistant answers. Duplicates from earlier versions are
+removed, and the list settles to exactly one entry.
+
 ## 0.3.1 — 2026-08-31
 
 First release published to this distribution repository. No functional change
@@ -26,7 +36,8 @@ the card itself.
 
 On a first install, one more restart is needed before `/local` is available;
 the console detects this and asks for it with a notification, which clears
-itself afterwards. See **[Installation](Installation#why-the-second-restart)**.
+itself afterwards. See
+**[Installation](Installation#why-the-second-restart-is-not-required)**.
 
 ## 0.2.0 — 2026-08-28
 

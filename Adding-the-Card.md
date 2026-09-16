@@ -55,11 +55,9 @@ own instance, over your own network.
 
 ## If the card does not appear
 
-**"Custom element doesn't exist: lighting-console-card"** on a brand-new
-install means Home Assistant needs one more restart. This is expected once,
-and only once — the console raises a notification telling you so. See
-[Installation](Installation) for why, and [Troubleshooting](Troubleshooting)
-if a restart does not fix it.
+**"Custom element doesn't exist: lighting-console-card"** should not happen on
+a new install as of 0.3.2. If it does, reload the page. See
+[Troubleshooting](Troubleshooting) if that does not fix it.
 
 **The card is missing from the picker entirely** — the integration has not
 been added yet. **Settings → Devices & services → Add integration →

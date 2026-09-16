@@ -12,15 +12,13 @@ thing has to be programmable by someone who is not a Home Assistant expert.
 
 ## Start here
 
-- **[Installation](Installation)** — HACS, and the one restart that catches
-  people out
+- **[Installation](Installation)** — HACS and setup steps
 - **[Adding the card](Adding-the-Card)** — putting the console on a dashboard.
   Installing the integration does not do this for you
 - **[Using the console](Using-the-Console)** — the rig, shows, recording cues,
   running the show, effect cues. Start here if you have it installed and are
   wondering what to press
-- **[Troubleshooting](Troubleshooting)** — including the "Configuration error"
-  message
+- **[Troubleshooting](Troubleshooting)** — when something does not behave
 - **[Release History](Release-History)** — what changed, and when
 
 ![The console mid-show, LX1 on stage and LX2 loaded into GO](images/cue-live.png)
