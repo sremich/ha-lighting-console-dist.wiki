@@ -29,6 +29,8 @@ Anything Home Assistant can turn on can be in the rig:
 
 Hue rooms and zones, and Home Assistant light groups, are never offered and are never rig members. A group is one broadcast that lands after every lamp's own command and repaints the whole stage in one colour, so a look recorded with a group in the rig plays back wrong. Add each lamp individually.
 
+The console makes one zone of its own on the bridge, called "Lighting Console", holding the rig's Hue lights — leave it alone in the Hue app.
+
 Each fixture shows the entity ID it came from and how the console will drive
 it, so it is obvious at a glance what is in the show and what is not.
 
@@ -153,6 +155,8 @@ anything; they change the running order only.
   This is how you rehearse a scene out of order without walking the whole
   show.
 - **Release** — stop everything and take the rig to black.
+
+GO recalls a bridge scene, so every Hue lamp moves at once with the cue's fade. Compiling happens in the background after you record or edit a cue — usually about a tenth of a second per look. The status corner at the bottom of the card shows "N scenes", or a warning if the bridge could not fit them all, in which case that cue goes out per light and still works.
 
 ### About Release
 

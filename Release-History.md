@@ -8,6 +8,12 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.4.0 — 2026-09-20
+
+**Look cues now fire as Hue bridge scenes, one recall request instead of ~10 single-light commands.**
+
+GO now recalls a bridge scene with the cue's fade, so every Hue lamp moves at once. Identical looks share one scene, named `LC <show> <cue>` and visible in the Hue app. If the bridge has trouble, that cue falls back to the per-light path and still works. The bridge allows 200 scenes total, shared with any scenes made in the Hue app itself; if the limit is hit, looks that did not fit fall back to per-light while still working, and the card's status corner shows a warning instead of the scene count. This is the first release that writes anything to the bridge — only its own zone and scenes, nothing else. Effects still go per light until the streaming layer.
+
 ## 0.3.3 — 2026-09-20
 
 **Hue rooms and zones are now skipped. Flash and strobe use one colour per light. Duplicate a cue.**

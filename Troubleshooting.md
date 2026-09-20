@@ -104,6 +104,25 @@ one colour per lamp and it uses them, cycling if there are fewer colours than
 lamps. Previously both effects sent only the first colour to every light, so
 entering different colours looked as though they were ignored.
 
+## The status corner says the bridge could not take the scenes
+
+The Hue bridge allows 200 scenes in total, and that limit is shared with any
+scenes made in the Hue app itself. When the console runs out of space, it falls
+back to the per-light path — that cue still works, but without the speed of a
+bridge scene. Free up space by deleting unused scenes in the Hue app, or let
+the console tidy its own by switching to a different show (it only keeps scenes
+for the active show).
+
+## There is a zone called Lighting Console and lots of LC scenes in my Hue app
+
+That is the console's own zone and scenes. Leave them alone, or delete them if
+you prefer — the console recreates what it needs the next time you record or
+switch show. For a full reset, send the WebSocket command
+`lighting_console/bridge/scenes/purge` — it is not a service, so Developer
+Tools → Actions cannot send it. Use the browser's developer console with
+`hass.callWS({type: "lighting_console/bridge/scenes/purge"})`, or any
+WebSocket client.
+
 ## HACS cannot find a version to install
 
 Make sure you added the repository with category **Integration**, and that you
