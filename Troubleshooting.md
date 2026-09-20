@@ -120,8 +120,18 @@ you prefer — the console recreates what it needs the next time you record or
 switch show. For a full reset, send the WebSocket command
 `lighting_console/bridge/scenes/purge` — it is not a service, so Developer
 Tools → Actions cannot send it. Use the browser's developer console with
-`hass.callWS({type: "lighting_console/bridge/scenes/purge"})`, or any
-WebSocket client.
+`document.querySelector("home-assistant").hass.callWS({type: "lighting_console/bridge/scenes/purge"})`,
+or any WebSocket client.
+
+## There are scene entities called lighting_console_lc_… in Home Assistant
+
+Those are the console's bridge scenes. Home Assistant's own Hue integration
+exposes every scene on the bridge as a `scene.*` entity, the console's
+included, so automations and dashboards can see them. Activating one from
+Home Assistant recalls that cue's look, but it does not move the console's
+playhead or affect the next GO button — the playhead stays where it is. Do
+not build automations on them; they are created and deleted as the show is
+edited.
 
 ## HACS cannot find a version to install
 

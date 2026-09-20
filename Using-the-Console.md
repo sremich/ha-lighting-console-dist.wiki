@@ -58,6 +58,19 @@ Reorder the rig so it matches the stage, one side to the other. A chase walks
 the rig in this order, so getting it right here means "chase across the stage"
 needs no further thought later.
 
+### Adding a bulb later
+
+If you hang a new light after the rig is set up:
+
+1. Pair it in the Hue app as usual.
+2. In the console's **Rig** tab press **Re-read bridge** — this refreshes the
+   list to find the new bulb.
+3. Press **Add lights** and tick the new bulb to add it to the rig.
+4. Re-record any cue that should use it. Open the cue with **Edit** and press
+   **Re-record from the live rig** to capture the new light's state — a cue
+   recorded before the bulb existed says nothing about it and leaves it as it
+   was on GO.
+
 ---
 
 ## 2. Make a show
@@ -120,6 +133,11 @@ it, and you would spend the evening wondering why the blackout was not black.
   its levels, effect parameters and fade. This is how you build variations of
   a look.
 - **Insert a cue after this one**, and **Delete**.
+
+Delete has no undo. If you might want a cue back, press **Duplicate** first to
+keep a copy, or copy the entire show — the console can copy a whole show with
+the WebSocket command `lighting_console/shows/duplicate`. A copied show costs
+no bridge space until you make it active.
 
 It also tells you how many of the rig's lights this cue has on — a quick
 sanity check that you recorded the look you meant to.
