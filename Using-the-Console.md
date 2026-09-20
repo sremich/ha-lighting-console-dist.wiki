@@ -27,6 +27,8 @@ Anything Home Assistant can turn on can be in the rig:
 - Third-party Zigbee or Wi-Fi bulbs
 - A practical lamp on a smart plug — a table lamp, a candle, a radio dial
 
+Hue rooms and zones, and Home Assistant light groups, are never offered and are never rig members. A group is one broadcast that lands after every lamp's own command and repaints the whole stage in one colour, so a look recorded with a group in the rig plays back wrong. Add each lamp individually.
+
 Each fixture shows the entity ID it came from and how the console will drive
 it, so it is obvious at a glance what is in the show and what is not.
 
@@ -112,6 +114,9 @@ it, and you would spend the evening wondering why the blackout was not black.
   lights are doing *now*, keeping its number, name and fade. This is the one
   you will use most in a technical rehearsal: nudge a level, re-record, move
   on.
+- **Duplicate** — copy this cue straight after it as "<name> copy", with all
+  its levels, effect parameters and fade. This is how you build variations of
+  a look.
 - **Insert a cue after this one**, and **Delete**.
 
 It also tells you how many of the rig's lights this cue has on — a quick
@@ -178,8 +183,15 @@ Three effects ship today:
 
 The parameter form is generated from the effect itself, so each one shows
 exactly its own controls — step time and direction for a chase, and so on.
-Colours are cycled across the lights; a single colour means the whole effect
-runs in one tint.
+
+Colours are per light — give a chase, flash or strobe one colour per lamp and
+each lamp takes its own, cycling if there are fewer colours than lamps. One
+colour lights everything in that colour. **★ save** next to a colour keeps it
+on the show as a swatch, and a swatch fills the last colour slot so "+" then a
+swatch builds a colour list without re-picking.
+
+Chase has a **Fade in** as well as a **Fade out** — the on-transition between
+steps and the off-transition. The default fade-in is 0.1 s.
 
 ### Choosing which lights
 

@@ -8,6 +8,12 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.3.3 — 2026-09-20
+
+**Hue rooms and zones are now skipped. Flash and strobe use one colour per light. Duplicate a cue.**
+
+Hue rooms, zones and Home Assistant light groups no longer appear in the rig-building list, and a cue recorded with one skips it on GO — a group is a broadcast that repaints the stage in one colour. Flash and strobe now use every colour per light, cycling if fewer colours than lamps. Chase has a "Fade in" knob (0–10 s, default 0.1 s), so chases stepping faster than 200 ms fade in slightly slower unless the knob is turned down. Duplicate a cue in its editor — it copies straight after as "<name> copy". Per-show colour swatches: "★ save" in any colour editor keeps it as a swatch, and a swatch fills the last colour slot so building a list needs no re-picking.
+
 ## 0.3.2 — 2026-09-16
 
 **No more restart needed on a first install. No more duplicate Lovelace resources.**

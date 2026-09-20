@@ -50,6 +50,15 @@ Reload the page first. If it persists, check that you have exactly one
 `lighting-console-card` resource under **Settings → Dashboards → Resources**,
 and restart Home Assistant.
 
+## Recording from the rig makes every light the same colour
+
+A Hue room, zone or Home Assistant light group was in the rig when the cue was
+recorded. A group is a broadcast command that lands after every lamp's own
+command, so it repaints the whole stage with one averaged colour and overwrites
+the look you recorded. From 0.3.3 onwards, rooms, zones and groups cannot be
+added to the rig and are skipped if a cue holds one from an earlier version, but
+a cue recorded with one must be re-recorded to fix it.
+
 ## Effects are sluggish, or take a long time to stop
 
 There is a setting for this: **Settings → Devices & services → Lighting
@@ -87,6 +96,13 @@ application is already streaming to that bridge (only one at a time is
 possible); or the bulbs are not colour-capable. Hue white bulbs, third-party
 Zigbee bulbs, switches and plugs can never be in an entertainment area — they
 are still full members of every cue, just driven a different way.
+
+## Flash or strobe ignores the colours I set
+
+Fixed in 0.3.3. Each light now takes its own colour — give a flash or strobe
+one colour per lamp and it uses them, cycling if there are fewer colours than
+lamps. Previously both effects sent only the first colour to every light, so
+entering different colours looked as though they were ignored.
 
 ## HACS cannot find a version to install
 
