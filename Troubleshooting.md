@@ -31,6 +31,8 @@ exception: updating from 0.2.0 or earlier still has the window on that single
 upgrade boot, because the saved resource is still pointing at the old late
 route. Reload once and it is gone for good.
 
+A second cause existed up to 0.4.0 — a cold browser cache (first visit, new browser, cache cleared) could show "Configuration error" until a reload, because the card registered before Home Assistant's element registry was ready. Fixed in 0.5.0; if you see it on a first visit, update.
+
 - **Reload the page.** That clears it immediately.
 - **On the Android companion app**, returning to the app is not a reload —
   force-quit it and reopen, or pull to refresh.

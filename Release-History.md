@@ -8,6 +8,12 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.5.0 — 2026-09-21
+
+**The cold-cache "Configuration error" is fixed. A sequence effect. Snapshot a show. A layout for tablets.**
+
+After a cache clear, a new browser or a first visit, the card's JavaScript could arrive before Home Assistant's own core bundle, register its elements directly with the browser, and the scoped element registry Home Assistant installs a moment later could not see them — "Configuration error" until a reload. The card now waits for Home Assistant's root element before registering. New Sequence effect: your own steps in order, each with lights, one colour, hold, fade in and fade out; the previous step's lights go out when the next starts, unless the new step lights them too; one brightness for the whole effect; Loop on or off (off ends dark after the last step). Snapshot button beside New show copies the active show, cues and all, as an inactive show named with the date and time — press it before deleting anything, Delete has no undo. Rig tab has ↑ ↓ on each light to change rig order (chase order). On a touch screen GO, Back and Release are bigger and further apart, every control is fingertip-sized, cue labels never wrap; laptops keep the denser layout.
+
 ## 0.4.0 — 2026-09-20
 
 **Look cues now fire as Hue bridge scenes, one recall request instead of ~10 single-light commands.**

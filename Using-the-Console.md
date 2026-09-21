@@ -56,7 +56,7 @@ the cue list, not decode it.
 
 Reorder the rig so it matches the stage, one side to the other. A chase walks
 the rig in this order, so getting it right here means "chase across the stage"
-needs no further thought later.
+needs no further thought later. The Rig tab has ↑ ↓ on each light to move it.
 
 ### Adding a bulb later
 
@@ -96,6 +96,12 @@ and not the way a computer would sort it.
 The scenes are **copied into real cues**, not referenced. You can edit them
 here afterwards, and you can tidy up or delete them in the Hue app without
 losing your show.
+
+### Snapshot before you delete
+
+Snapshot button beside New show copies the active show, cues and all, as an
+inactive show named with the date and time — press it before deleting anything. Delete
+has no undo. A copy protects your work while you try edits or simplifications.
 
 ---
 
@@ -195,13 +201,14 @@ An **effect cue** is a cue that moves. Press **+ Effect cue**.
 
 ![The effect cue editor, with Chase selected and its parameters](images/effect-cue.png)
 
-Three effects ship today:
+Four effects ship today:
 
 | Effect | What it does |
 |---|---|
 | **Chase** | Walks the lights in order, one at a time |
 | **Flash** | Bumps the chosen lights, together |
 | **Strobe** | Rapid on/off across the chosen lights |
+| **Sequence** | Your own steps in order, each with lights and one colour |
 
 The parameter form is generated from the effect itself, so each one shows
 exactly its own controls — step time and direction for a chase, and so on.
@@ -236,6 +243,17 @@ An effect runs until the next cue or until you stop it. **Firing any cue stops
 a running effect first**, so the blackout after a storm sequence is really a
 blackout.
 
+### Sequence
+
+A sequence cue is your own steps in order. Each step has lights, one colour, a
+hold time, fade in and fade out. The previous step's lights go out when the
+next starts, unless the new step lights them too. One brightness knob controls
+the whole effect. Loop on keeps cycling through the steps; off ends dark after
+the last step. The step editor has **+ Add a step** and a **−** on each row to
+delete it. A step with no lights chosen uses the whole rig. Use it when you
+know the exact light path and timing — the exact beats of a song, for
+instance — not the individual chase parameters.
+
 ### A note on speed, today
 
 Effects currently go out over the normal Hue REST API, which accepts roughly
@@ -253,6 +271,15 @@ performance**. It controls how many effect commands may be in flight to the
 bridge at once (1 to 5, default 2). Higher is smoother; higher is also a
 longer delay before the rig goes still when you stop. The default is a
 measured compromise, so change it only if you have a reason to.
+
+---
+
+## Using the console on a tablet
+
+On a touch screen GO, Back and Release are bigger and further apart. Every
+control is fingertip-sized, and cue labels never wrap. Laptops keep the denser
+layout. For rehearsal and performance, give the card its own dashboard in
+panel view so it uses the full screen width.
 
 ---
 
