@@ -97,6 +97,21 @@ The scenes are **copied into real cues**, not referenced. You can edit them
 here afterwards, and you can tidy up or delete them in the Hue app without
 losing your show.
 
+### Freeing the bridge's scene headroom
+
+The Hue bridge allows 200 scenes total, shared with any scenes made in the Hue
+app itself. If the bridge is getting full, or old shows are eating headroom, a
+Hue room or zone that has already been imported into a show gets a second
+button in the Import dialog: **Delete its N scenes from the bridge**. Behind a
+confirm that names the room and warns what will break, the console will delete
+every scene for that room from the bridge. Before it does, the raw scene data
+is written to Home Assistant's storage file `config/.storage/lighting_console.deleted_scenes`
+(as {deleted_at, group {id, name}, scenes [raw…]}) for a human with a JSON
+viewer, never read or restored by the console. Only that room's scenes are
+deleted; the imported show is the restore — its looks compile back to the
+bridge as the console's own scenes when the show is active. A room or zone
+not yet imported shows no button, and the delete command refuses.
+
 ### Snapshot before you delete
 
 Snapshot button beside New show copies the active show, cues and all, as an

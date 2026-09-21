@@ -113,7 +113,9 @@ scenes made in the Hue app itself. When the console runs out of space, it falls
 back to the per-light path — that cue still works, but without the speed of a
 bridge scene. Free up space by deleting unused scenes in the Hue app, or let
 the console tidy its own by switching to a different show (it only keeps scenes
-for the active show).
+for the active show). If you imported your looks into a show, you can use the
+**Delete its N scenes from the bridge** button in the Import dialog to delete
+an old imported room's Hue-app scenes and reclaim the space.
 
 ## There is a zone called Lighting Console and lots of LC scenes in my Hue app
 

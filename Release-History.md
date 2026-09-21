@@ -8,6 +8,12 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.6.0 — 2026-09-21
+
+**Delete an imported room's Hue-app scenes to free the bridge's scene headroom. Import no longer crashes on numbered and unnumbered scene names mixed together.**
+
+In the Import dialog, a Hue room or zone that has already been imported now shows a second button, "Delete its N scenes from the bridge", behind a confirm that names the room and warns what will break. The import is the backup — its looks compile back to the bridge as the console's own scenes when the show is active, so nothing is lost. A room not yet imported shows no button and the command refuses. Before anything is deleted, the raw scene data is written to Home Assistant's storage file `config/.storage/lighting_console.deleted_scenes` (as {deleted_at, group {id, name}, scenes [raw…]}) for a human with a JSON viewer, never read or restored by the console. Only that room's scenes go, never the console's own `LC` scenes and never another room's. A bridge error midway stops and says how many were removed. Fixed: import crashed when a room held both numbered scene names ("1. Preset") and unnumbered ones ("Relax"); the sort now groups numbered names first, then alphabetically.
+
 ## 0.5.0 — 2026-09-21
 
 **The cold-cache "Configuration error" is fixed. A sequence effect. Snapshot a show. A layout for tablets.**
