@@ -8,6 +8,12 @@ Releases are published at
 Every 0.x version is pre-1.0: it works, but the interface and the storage
 format may still change between releases.
 
+## 0.7.0 — 2026-10-02
+
+**Control the console from Home Assistant services, and from a Stream Deck via Bitfocus Companion.**
+
+Five new services: `lighting_console.go`, `back`, `goto`, `release` and `stop_effect`, for automations and for Bitfocus Companion's Home Assistant module. `goto` takes a cue id or label (for example "LX5", not case-sensitive); a label shared by two cues is refused rather than guessed. `release` is a blackout: it stops any effect, turns the whole rig off and puts the show back to the top. A new sensor, `sensor.lighting_console_cue`, reports the cue on stage, the next cue, the show and whether an effect is running. A ready-made Companion deck (GO, BACK, CURRENT, STOP FX, a RELEASE you hold for a second, and a STATUS key) is described on the [Stream Deck](Stream-Deck) page; it needs Companion, Home Assistant and a long-lived access token.
+
 ## 0.6.0 — 2026-09-21
 
 **Delete an imported room's Hue-app scenes to free the bridge's scene headroom. Import no longer crashes on numbered and unnumbered scene names mixed together.**

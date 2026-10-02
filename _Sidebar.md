@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Adding the card](Adding-the-Card)
 - [Using the console](Using-the-Console)
+- [Stream Deck](Stream-Deck)
 - [Troubleshooting](Troubleshooting)
 - [Release History](Release-History)
 
